@@ -23,7 +23,7 @@ class LocaData with ChangeNotifier {
   double travelledLengthDble = 0.0;
   int? dureeInt = 0;
   int walkingTime = 0;
-  String speed = "0.0 kmh";
+  String speed = "0.0 km/h";
   double speedValue = 0.0; 
   String altitude = "0 m";
   String startTime = '';
@@ -128,7 +128,7 @@ class LocaData with ChangeNotifier {
     trace.add(newPosition);
 
     speedValue = newPosition.speed * 3.6;
-    speed = '${speedValue.toStringAsFixed(1)} kmh';
+    speed = '${speedValue.toStringAsFixed(1)} km/h';
     altitude = '${newPosition.altitude.toStringAsFixed(0)} m';
     headingDble = newPosition.heading;
     heading = '${headingDble.toStringAsFixed(0)}°';
@@ -182,7 +182,7 @@ class LocaData with ChangeNotifier {
     
     travelledLength = affKms(travelledLengthDble);
     speedValue = newPosition.speed * 3.6;
-    speed = '${speedValue.toStringAsFixed(1)} kmh';
+    speed = '${speedValue.toStringAsFixed(1)} km/h';
     altitude = '${newPosition.altitude.toStringAsFixed(0)} m';
     headingDble = newPosition.heading;
     heading = '${headingDble.toStringAsFixed(0)}°';
@@ -369,7 +369,7 @@ class LocaData with ChangeNotifier {
     travelledLengthDble = 0.0;
     dureeInt = 0;
     walkingTime = 0;
-    speed = "0.0 kmh";
+    speed = "0.0 km/h";
     speedValue = 0.0;
     altitude = "0 m";
     startTime = '';

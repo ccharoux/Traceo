@@ -199,7 +199,7 @@ class SettingsState extends ChangeNotifier {
     switch (_unit) {
       case DistanceUnit.kilometers:
         final kmh = metersPerSecond * 3.6;
-        return '${kmh.toStringAsFixed(1)} kmh';
+        return '${kmh.toStringAsFixed(1)} km/h';
       case DistanceUnit.nauticalMiles:
         final knots = metersPerSecond / 0.514444;
         return '${knots.toStringAsFixed(1)} kt';

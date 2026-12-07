@@ -135,9 +135,14 @@ class StatsScreen extends StatelessWidget {
         if (relativeAngle < -180) relativeAngle += 360;
 
         String destinationText = locaData.activeTarget?.name ?? ol('start_point');
-        if (locaData.activeTarget != null && locaData.activeTarget!.isRoute && locaData.activeTarget!.routePoints != null) {
-          final wpName = locaData.activeTarget!.routePoints![locaData.currentWaypointIndex]['name'];
-          destinationText = "${locaData.activeTarget!.name} par $wpName";
+        if (locaData.activeTarget != null && locaData.activeTarget!.isRoute && locaData.activeTarget!.routePoints != null && locaData.activeTarget!.routePoints!.isNotEmpty) {
+          if (locaData.currentWaypointIndex < locaData.activeTarget!.routePoints!.length) {
+            final wp = locaData.activeTarget!.routePoints![locaData.currentWaypointIndex];
+            final wpName = wp['name'] ?? '';
+            if (wpName.isNotEmpty && wpName != locaData.activeTarget!.name) {
+              destinationText = "${locaData.activeTarget!.name} via $wpName";
+            }
+          }
         }
 
         // Préparation des formats selon les métriques
